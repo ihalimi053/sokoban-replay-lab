@@ -1,0 +1,5 @@
+{
+  "count": 40,
+  "pilot_config": "configs/grpo-repeatability-20261203.json",
+  "source_sft_validation": "results/sft-v1/validation-sft/episodes.jsonl"
+}

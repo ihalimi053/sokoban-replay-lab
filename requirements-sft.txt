@@ -1,0 +1,3 @@
+# Existing torch Conda environment only; preserve provisioned torch/CUDA/Transformers.
+peft==0.15.2
+accelerate==1.6.0

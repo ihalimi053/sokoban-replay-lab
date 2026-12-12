@@ -1,0 +1,33 @@
+{
+  "decoding": {
+    "attention": "sdpa",
+    "constrained_actions": false,
+    "do_sample": false,
+    "dtype": "float16",
+    "num_beams": 1
+  },
+  "development": "two train episodes, then eight validation; no sweep",
+  "max_run_seconds": 3600,
+  "model_download_receipt": "results/model-download/manifest.json",
+  "model_download_sha256": "6c7910629262f4effe761998484a2cc3e6e119f515f4127801f8bc0aae4deb2c",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "rewards": {
+    "attempt": -0.01,
+    "deadlock": -1.0,
+    "invalid": -0.05,
+    "solve": 1.0,
+    "version": "sparse-v1"
+  },
+  "rollout": {
+    "action_budget": 40,
+    "max_new_tokens": 4,
+    "max_prompt_tokens": 4096,
+    "output_token_budget": 160,
+    "total_token_budget": 100000
+  },
+  "seed": 0,
+  "system_prompt": "Play Sokoban. Move with U (up), D (down), L (left), R (right). # is wall, space is floor, . is goal, @ is player, $ is crate, + is player on goal, * is crate on goal. Push one crate at a time; no pulling. Put every crate on a goal. Each reply must contain exactly one uppercase U, D, L, or R. Do not explain, output a sequence, or claim success. You receive the updated board and remaining budgets after every attempt.",
+  "test_plan": "one complete 200-level evaluation after accepted independent review/freeze",
+  "version": 1
+}

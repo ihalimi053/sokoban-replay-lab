@@ -1,0 +1,29 @@
+PROBE_DIR = RUN_ROOT / "probe"
+probe_cmd = [sys.executable, str(BUNDLE / "colab_smoke_job.py"), "--mode", "probe", "--output", str(PROBE_DIR)]
+started = time.monotonic()
+try:
+    with (RUN_ROOT / "probe-controller.log").open("w") as log:
+        probe_exit = RUN_BOUNDED(probe_cmd, log, 180)
+except subprocess.TimeoutExpired:
+    probe_exit = -1
+EXECUTION["commands"].append({"command": probe_cmd, "exit_code": probe_exit, "seconds": time.monotonic() - started})
+save_execution()
+PROBE_RESULT = json.loads((PROBE_DIR / "probe.json").read_text()) if (PROBE_DIR / "probe.json").exists() else {"status": "BLOCKED", "error": "probe did not finish"}
+if probe_exit == 0:
+    try:
+        probe_manifest = json.loads((PROBE_DIR / "output-manifest.json").read_text())
+        assert "probe.json" in probe_manifest
+        for name, expected in probe_manifest.items():
+            path = (PROBE_DIR / name).resolve()
+            assert path.is_relative_to(PROBE_DIR.resolve())
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == expected
+        assert PROBE_RESULT.get("tensor_result") == [2., 2., 2., 2.]
+    except Exception as error:
+        probe_exit = 1
+        PROBE_RESULT.update(status="BLOCKED", verification_error=repr(error))
+print(json.dumps(PROBE_RESULT, indent=2))
+if probe_exit or PROBE_RESULT["status"] != "PASS":
+    EXECUTION["status"] = "BLOCKED_GPU"
+    save_execution()
+    download_results()
+    raise RuntimeError("GPU probe failed. Stop here; no model training occurred. Return the diagnostics ZIP.")

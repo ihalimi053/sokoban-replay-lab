@@ -2,3 +2,34 @@
 Thumbs.db
 .env
 .env.*
+
+# Keep local research notes and run products out of the public source.
+*.md
+!/README.md
+docs/
+results/
+checkpoints/
+data/
+*.zip
+*.tar.gz
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.log
+*.pem
+*.key
+replay.json
+
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Generated run acceptance receipts
+configs/*.freeze.json

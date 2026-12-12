@@ -1,0 +1,20 @@
+{
+  "baseline_config": "configs/baseline-v1.json",
+  "baseline_config_sha256": "c7b823bd424b410534315ccb09d730d6cf410d00d99e8bf4f2b26fb2aca713e1",
+  "checkpoint": "checkpoints/sokoban-qwen05b-memorization-v1",
+  "checkpoint_steps": "checkpoints/sokoban-qwen05b-memorization-v1-steps",
+  "gradient_accumulation": 4,
+  "hard_eval_seconds": 600,
+  "hard_train_seconds": 600,
+  "initial_sft": "checkpoints/sokoban-qwen05b-sft-v1",
+  "initial_sft_sha256": "3e9b71c77ffa23ea1d53afe01cfe287f4ffdc1ffc334e6b2b4b6061aab9c905f",
+  "learning_rate": 0.0002,
+  "loop_seconds": 550,
+  "optimizer_steps": 512,
+  "seed": 51008,
+  "selection": "results/memorization-v1/selection.json",
+  "selection_sha256": "9d2c2a243d81b3b4c77684a86cfabadd7006f3bd843217db5abb53ac8b56d409",
+  "sequence_cap": 1024,
+  "stop_after_prompt1": true,
+  "version": 1
+}
