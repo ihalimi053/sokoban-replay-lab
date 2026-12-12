@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101315">
+<meta name="description" content="Watch all 120 recorded PufferLib attempts on 40 Sokoban validation levels, one move at a time.">
+<title>Sokoban · Replay Lab</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div class="brand"><img id="logo" alt=""><h1>Sokoban</h1><span>Replay Lab</span></div>
+  <div class="actions">
+   <button id="about" title="About these replays" aria-label="About the PufferLib agent"><i data-icon="chip"></i><span>PufferLib <b>·</b> Tuned PPO</span></button>
+   <button id="sound" class="icon" aria-pressed="false" aria-label="Sound" title="Turn sound on"><i data-icon="mute"></i></button>
+   <button id="help" class="icon" aria-label="Keyboard shortcuts and help" title="Keyboard shortcuts and help (?)"><i data-icon="keyboard"></i></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="viewer" id="viewer" aria-label="Agent replay">
+  <div class="levelbar">
+   <div class="title"><h2 id="levelName">Level 26</h2>
+    <div class="switch">
+     <button id="previous" class="icon" title="Previous level" aria-label="Previous level"><i data-icon="left"></i></button>
+     <button id="next" class="icon" title="Next level" aria-label="Next level"><i data-icon="right"></i></button>
+    </div>
+   </div>
+   <div class="options">
+    <button id="autonext" aria-pressed="false" aria-label="Auto-next" title="Automatically play the next seed, then the next level"><i data-icon="queue"></i><span>Auto-next</span></button>
+    <button id="path" aria-label="Path" aria-pressed="false" title="Show the agent’s path (P)"><i data-icon="route"></i>Path</button>
+    <button id="expand" class="icon" aria-label="Expand viewer" title="Expand viewer (F)"><i data-icon="expand"></i></button>
+   </div>
+  </div>
+  <div class="scene" id="stage">
+   <canvas id="board" role="img"></canvas>
+   <div class="goalcount" title="Crates on goals"><img id="targetIcon" alt=""><span id="progress"></span><span id="activeSeed"></span></div>
+   <div class="result" id="result" aria-live="polite" hidden></div>
+  </div>
+  <div class="player">
+   <div class="transport">
+    <button class="icon" id="prevMove" aria-label="Previous move" title="Previous move (←)"><i data-icon="skipLeft"></i></button>
+    <button class="icon" id="play" aria-label="Play" title="Play (Space)"><i data-icon="play"></i></button>
+    <button class="icon" id="nextMove" aria-label="Next move" title="Next move (→)"><i data-icon="skipRight"></i></button>
+   </div>
+   <div class="seek"><input type="range" id="seek" min="0" max="8" value="0" aria-label="Replay position"></div>
+   <div class="counter"><span>Move </span><strong id="position">0</strong> / <span id="length">8</span></div>
+   <label class="rate"><span id="speedText">1×</span><i data-icon="down"></i>
+    <select id="speed" aria-label="Playback speed">
+     <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+   </label>
+  </div>
+  <div class="sequence">
+   <div class="row"><h3>Move sequence</h3><div class="event" id="event"></div></div>
+   <div class="steps" id="steps" role="group" aria-label="Jump to a move"></div>
+  </div>
+ </section>
+ <aside aria-label="Replay library">
+  <section class="seeds">
+   <div class="row"><h3>Attempts</h3><span class="sub" id="seedLabel">Level 26</span></div>
+   <div id="runs" role="group" aria-label="Select an attempt"></div>
+  </section>
+  <section class="levels">
+   <div class="row"><h3>Level map</h3><span class="sub" id="totals"></span></div>
+   <div class="map" id="map" role="group" aria-label="Select a level"></div>
+   <div class="key"><span><b></b>Solved</span><span><b></b>Timed out</span><button id="mapInfo" aria-label="How to read the level map" title="How to read the level map"><i data-icon="info"></i></button></div>
+  </section>
+ </aside>
+</main>
+<dialog id="info" aria-labelledby="dialogTitle">
+ <div class="row"><h2 id="dialogTitle"></h2><button id="close" class="icon" aria-label="Close dialog"><i data-icon="x"></i></button></div>
+ <div id="copy"></div>
+</dialog>
+<script>
+const archive=/*ARCHIVE*/;
+/*ART*/
+/*VIEWER*/
+</script>
+</body>
+</html>

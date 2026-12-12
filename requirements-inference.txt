@@ -1,0 +1,6 @@
+# Install only in the existing torch Conda environment; torch is already provisioned.
+transformers==4.51.3
+huggingface_hub==0.30.2
+tokenizers==0.21.4
+safetensors==0.5.3
+regex==2024.11.6

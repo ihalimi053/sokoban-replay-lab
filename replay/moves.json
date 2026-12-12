@@ -1,0 +1,322 @@
+[
+  {
+    "board": "#######\n# @ $.#\n#    ##\n# # $ #\n#.#   #\n# #   #\n#######",
+    "moves": [
+      "RRDLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL",
+      "RRDDLDDRRULDLUUULUDUDUDUDUDUDUDUDUDUDUDU",
+      "RDRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL"
+    ]
+  },
+  {
+    "board": "#######\n#  ## #\n# #@ ##\n#  $.##\n#     #\n#######",
+    "moves": [
+      "RDDLLUR",
+      "RDDLLUR",
+      "DLDRULRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL"
+    ]
+  },
+  {
+    "board": "######\n#    #\n# $ .#\n#@#  #\n#  # #\n######",
+    "moves": [
+      "URR",
+      "URR",
+      "URR"
+    ]
+  },
+  {
+    "board": "#######\n#    .#\n#@$   #\n#     #\n#   ###\n#     #\n#######",
+    "moves": [
+      "RRRDRU",
+      "RRRDRU",
+      "RRRDRU"
+    ]
+  },
+  {
+    "board": "#######\n#    .#\n###  $#\n##    #\n# @ # #\n#     #\n#######",
+    "moves": [
+      "RURRU",
+      "RURRU",
+      "URRRU"
+    ]
+  },
+  {
+    "board": "#######\n## #  #\n#     #\n#.#$  #\n#@    #\n#     #\n#######",
+    "moves": [
+      "RRURULLUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDU",
+      "UDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUD",
+      "RRURULLULLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+    ]
+  },
+  {
+    "board": "#######\n##   .#\n# @$  #\n##   ##\n##   ##\n#######",
+    "moves": [
+      "RDRULUR",
+      "RDRULUR",
+      "RDRULUR"
+    ]
+  },
+  {
+    "board": "######\n###  #\n#. ###\n#$#  #\n#  @ #\n######",
+    "moves": [
+      "LLU",
+      "LLU",
+      "LLU"
+    ]
+  },
+  {
+    "board": "#######\n#    ##\n#. $  #\n#$  # #\n#@ .# #\n# #   #\n#######",
+    "moves": [
+      "URUURDD",
+      "URUURDD",
+      "URUURDD"
+    ]
+  },
+  {
+    "board": "#######\n#    ##\n#$# # #\n#     #\n#     #\n#. @  #\n#######",
+    "moves": [
+      "LLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL",
+      "UUUULLDDD",
+      "ULURUULLDDD"
+    ]
+  },
+  {
+    "board": "######\n#   ##\n#    #\n# #@ #\n# $. #\n######",
+    "moves": [
+      "ULLDDR",
+      "ULLDDR",
+      "ULLDDR"
+    ]
+  },
+  {
+    "board": "#######\n#  # @#\n#   $ #\n#     #\n#   #.#\n#######",
+    "moves": [
+      "LDLDRURD",
+      "LDLDRURD",
+      "LDLDRURD"
+    ]
+  },
+  {
+    "board": "#######\n#     #\n#     #\n#  #  #\n#  $  #\n#. @# #\n#######",
+    "moves": [
+      "LUUURRDDLLULD",
+      "LUUURRDDLLULD",
+      "LUUURRDDLLULD"
+    ]
+  },
+  {
+    "board": "#######\n# #  ##\n#@$   #\n# .  ##\n#     #\n#######",
+    "moves": [
+      "RDRRUULDRDL",
+      "RDRRUULDRDL",
+      "RDRRUULDRDL"
+    ]
+  },
+  {
+    "board": "######\n# $ .#\n#    #\n#  ###\n## @ #\n######",
+    "moves": [
+      "LULUURR",
+      "LUULURR",
+      "LUULURR"
+    ]
+  },
+  {
+    "board": "#######\n#.    #\n# @ $ #\n#     #\n# #   #\n## ## #\n#######",
+    "moves": [
+      "RURRDLLLDLU",
+      "RURDRDLDLUURULL",
+      "RURRDLLLDLU"
+    ]
+  },
+  {
+    "board": "#######\n#  #  #\n##  . #\n# #$  #\n#@    #\n#     #\n#######",
+    "moves": [
+      "RRURDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDU",
+      "RRUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUD",
+      "RRURDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDU"
+    ]
+  },
+  {
+    "board": "#######\n#    .#\n#  # @#\n#   $ #\n#  # ##\n#     #\n#######",
+    "moves": [
+      "LULLDDDDRRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLR",
+      "DLLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLR",
+      "DUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDU"
+    ]
+  },
+  {
+    "board": "#######\n#     #\n#  @ .#\n#     #\n#  #$ #\n# #   #\n#######",
+    "moves": [
+      "RLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL",
+      "LDRRRDDLUULUR",
+      "LDRRRDDLUULUR"
+    ]
+  },
+  {
+    "board": "######\n# # .#\n##  $#\n#  # #\n#@   #\n######",
+    "moves": [
+      "RRRUU",
+      "RRRUU",
+      "RRRUU"
+    ]
+  },
+  {
+    "board": "#######\n#.    #\n#    @#\n# $ # #\n#     #\n#    ##\n#######",
+    "moves": [
+      "LLDLDLUU",
+      "LLDLDLUU",
+      "LLDLDLUU"
+    ]
+  },
+  {
+    "board": "#######\n#   .@#\n# #   #\n#  #$ #\n#     #\n#  #  #\n#######",
+    "moves": [
+      "DDDLUU",
+      "DDDLUU",
+      "DDDLUU"
+    ]
+  },
+  {
+    "board": "#######\n# #   #\n#@  $ #\n# .$. #\n##  # #\n#######",
+    "moves": [
+      "RRURDRDLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+      "RRURDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+      "RRURDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    ]
+  },
+  {
+    "board": "######\n#   @#\n# $ .#\n##   #\n# # ##\n######",
+    "moves": [
+      "LLLDRR",
+      "LLLDRR",
+      "LLLDRR"
+    ]
+  },
+  {
+    "board": "#######\n# #   #\n#    ##\n#.$   #\n#  #  #\n#@  ###\n#######",
+    "moves": [
+      "UUURRDL",
+      "UUURRDL",
+      "UUURRDL"
+    ]
+  },
+  {
+    "board": "#######\n#     #\n#  .  #\n#$ $# #\n#.    #\n#@#   #\n#######",
+    "moves": [
+      "URRULULD",
+      "URRUULUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUD",
+      "URRUULLDURUDUDUDUDUDUDUDUDUDUDUDUDUDUDUD"
+    ]
+  },
+  {
+    "board": "######\n##   #\n#   ##\n# $  #\n## @.#\n######",
+    "moves": [
+      "UULLDRURDLDR",
+      "UULLDRURDLDR",
+      "UULLDRURDLDR"
+    ]
+  },
+  {
+    "board": "######\n#    #\n# $ @#\n#  # #\n#.## #\n######",
+    "moves": [
+      "LLULDD",
+      "LLULDD",
+      "LLULDD"
+    ]
+  },
+  {
+    "board": "#######\n##    #\n# @ . #\n#  $  #\n#     #\n##    #\n#######",
+    "moves": [
+      "DRDRU",
+      "DRDRU",
+      "DRDRU"
+    ]
+  },
+  {
+    "board": "#######\n#   ###\n#.$  ##\n#    ##\n#  @###\n#######",
+    "moves": [
+      "UUL",
+      "UUL",
+      "UUL"
+    ]
+  },
+  {
+    "board": "#######\n##    #\n## ## #\n##$## #\n# .  @#\n#######",
+    "moves": [
+      "UUUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUDUD",
+      "UUULLLDD",
+      "LLLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLR"
+    ]
+  },
+  {
+    "board": "#######\n##   ##\n#  #  #\n## @# #\n##  $.#\n#     #\n#######",
+    "moves": [
+      "DR",
+      "DR",
+      "DR"
+    ]
+  },
+  {
+    "board": "#######\n#    ##\n#   @ #\n# $   #\n#   . #\n# # # #\n#######",
+    "moves": [
+      "LLDLDRR",
+      "LLDLDRR",
+      "LLDLDRR"
+    ]
+  },
+  {
+    "board": "######\n# .$ #\n# # @#\n#  # #\n##   #\n######",
+    "moves": [
+      "UL",
+      "UL",
+      "UL"
+    ]
+  },
+  {
+    "board": "######\n# @$.#\n# # ##\n# #  #\n##  ##\n######",
+    "moves": [
+      "R",
+      "R",
+      "R"
+    ]
+  },
+  {
+    "board": "#######\n#.$   #\n#@    #\n# #   #\n#    ##\n#######",
+    "moves": [
+      "RRUL",
+      "RRUL",
+      "RRUL"
+    ]
+  },
+  {
+    "board": "#######\n#     #\n#     #\n# $#@ #\n#  #  #\n##.  ##\n#######",
+    "moves": [
+      "ULLDD",
+      "ULLDD",
+      "ULLDD"
+    ]
+  },
+  {
+    "board": "#######\n#     #\n#     #\n#@$   #\n#    ##\n# . # #\n#######",
+    "moves": [
+      "URDD",
+      "URDD",
+      "URDD"
+    ]
+  },
+  {
+    "board": "#######\n#   # #\n#  ## #\n# #   #\n# $.  #\n#  @ ##\n#######",
+    "moves": [
+      "LLUR",
+      "LLUR",
+      "LLUR"
+    ]
+  },
+  {
+    "board": "#######\n#     #\n### $@#\n#     #\n##  . #\n#######",
+    "moves": [
+      "ULDD",
+      "ULDD",
+      "ULDD"
+    ]
+  }
+]

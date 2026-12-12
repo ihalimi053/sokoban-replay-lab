@@ -1,0 +1,33 @@
+def verify_smoke():
+    assert SMOKE_EXIT == 0, "Smoke failed; return the downloaded logs"
+    metrics = json.loads((SMOKE_DIR / "metrics.json").read_text())
+    assert metrics["optimizer_updates"] == 1 and metrics["reload_tensors_exact"]
+    assert metrics["adapter_tensors"] == 96
+    assert metrics["input_manifest_sha256"] == EXECUTION["input_manifest_sha256"]
+    assert metrics["gpu_probe_sha256"] == hashlib.sha256((PROBE_DIR / "probe.json").read_bytes()).hexdigest()
+    assert metrics["adapter_sha256"] == hashlib.sha256((SMOKE_DIR / "adapter/adapter_model.safetensors").read_bytes()).hexdigest()
+    assert metrics["model_revision"] == "7ae557604adf67be50417f59c2c2f167def9a775"
+    for name, expected in json.loads((SMOKE_DIR / "output-manifest.json").read_text()).items():
+        path = (SMOKE_DIR / name).resolve()
+        assert path.is_relative_to(SMOKE_DIR.resolve())
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, name
+    sys.path.insert(0, str(RUN_ROOT / "work/src"))
+    verifier = importlib.import_module("sokoban.rollout").verify_trajectory
+    for name in ["teacher-trajectory.json", "model-trajectory.json"]:
+        verifier((SMOKE_DIR / name).read_text())
+    return metrics
+
+
+try:
+    METRICS = verify_smoke()
+    EXECUTION["status"] = "PARTIAL_SMOKE_PASSED_PENDING_LOCAL_AUDIT"
+    print(json.dumps(METRICS, indent=2))
+except Exception as error:
+    EXECUTION.update(status="BLOCKED_SMOKE", verification_error=repr(error))
+    print("Verification:", repr(error))
+finally:
+    save_execution()
+    RESULTS_ZIP = download_results()
+print("Return this ZIP for local hash/replay review. Paired SFT has not started.")
+if EXECUTION["status"] == "BLOCKED_SMOKE":
+    raise RuntimeError("Smoke verification failed; no paired training is authorized by this result")

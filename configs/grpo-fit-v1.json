@@ -1,0 +1,7 @@
+{
+  "sft_config": "configs/sft-v1.json",
+  "seed": 1234,
+  "learning_rate": 0.00002,
+  "max_run_seconds": 180,
+  "rollout": {"action_budget": 8,"output_token_budget": 32,"max_new_tokens": 4,"max_prompt_tokens": 1024,"total_token_budget": 10000}
+}

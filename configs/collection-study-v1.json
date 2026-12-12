@@ -1,0 +1,23 @@
+{
+  "decision_gate": {
+    "minimum_intermediate_mixed_strata": 2,
+    "minimum_mixed_groups": 4,
+    "minimum_rate_ratio_time": 1.1,
+    "minimum_rate_ratio_tokens": 1.25,
+    "minimum_unique_mixed_parents": 4,
+    "primary": "mixed terminal groups per generated token; also improve per minute",
+    "selection": "eligible arm with most useful groups per1000tokens; no follow-up if none",
+    "tie_rule": "no selection if top token efficiencies differ by <=1e-12",
+    "zero_baseline_rule": "require absolute minima and strictly positive efficiencies; no infinite ratios"
+  },
+  "groups_per_arm": 16,
+  "max_generated_tokens": 4608,
+  "max_rollouts": 96,
+  "max_seconds": 600,
+  "previous_config": "configs/grpo-repeatability-20261202.json",
+  "previous_config_sha256": "31b9cb6d6009fc43fcd562a2b373f961d9cd8877e9c275f2a88e94386b6f100c",
+  "sampling_design": "nested first2of4,16iidinitial draws withreplacement;16strictintermediate draws,4perdistance1/2/3/4,within sameeligibletrainparents",
+  "seed": 40401,
+  "time_metric": "rollout+replay+recomputed logp time; add all population-build time to intermediate arm conservatively; report full study wall separately",
+  "version": 1
+}

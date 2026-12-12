@@ -1,0 +1,13 @@
+assert PROBE_RESULT["status"] == "PASS", "A passing probe is required"
+SMOKE_DIR = RUN_ROOT / "smoke"
+smoke_cmd = [sys.executable, str(BUNDLE / "colab_smoke_job.py"), "--mode", "smoke", "--input-manifest", str(BUNDLE / "input-manifest.json"), "--output", str(SMOKE_DIR)]
+started = time.monotonic()
+try:
+    with (RUN_ROOT / "smoke-controller.log").open("w") as log:
+        SMOKE_EXIT = RUN_BOUNDED(smoke_cmd, log, 900)
+except subprocess.TimeoutExpired:
+    SMOKE_EXIT = -1
+EXECUTION["commands"].append({"command": smoke_cmd, "exit_code": SMOKE_EXIT, "seconds": time.monotonic() - started})
+save_execution()
+print((RUN_ROOT / "smoke-controller.log").read_text()[-2000:])
+print("Smoke process exit:", SMOKE_EXIT)

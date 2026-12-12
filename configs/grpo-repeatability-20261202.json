@@ -1,0 +1,32 @@
+{
+  "baseline_config": "configs/baseline-v1.json",
+  "baseline_config_sha256": "c7b823bd424b410534315ccb09d730d6cf410d00d99e8bf4f2b26fb2aca713e1",
+  "checkpoint_every": 1,
+  "clip_epsilon": 0.2,
+  "corpus_sha256": "3abfc0c9e6d84d516820135c5f1a95d70bfdcc2b90d0eb8b265789a2ebf04a19",
+  "group_size": 2,
+  "initial_adapter_config_sha256": "5e15c89a6fd75d9b9e7135b00c214085b675add95307da23dfe1eb14078e5a4c",
+  "initial_sft": "checkpoints/sokoban-qwen05b-sft-v1",
+  "initial_sft_sha256": "3e9b71c77ffa23ea1d53afe01cfe287f4ffdc1ffc334e6b2b4b6061aab9c905f",
+  "kl_beta": 0.01,
+  "learning_rate": 2e-05,
+  "max_consecutive_zero_variance": 5,
+  "max_groups": 40,
+  "max_rollouts": 80,
+  "max_seconds": 600,
+  "max_updates": 20,
+  "preserved_source_sha256": "7592f2ead0d5aefcd1bd6a6a6647357dbced56ceefce62568e0bbfd0c919059b",
+  "profile": "repeatability-h12-v1",
+  "resume_after_update": 2,
+  "rollout": {
+    "action_budget": 12,
+    "max_new_tokens": 4,
+    "max_prompt_tokens": 1536,
+    "output_token_budget": 48,
+    "total_token_budget": 10000
+  },
+  "seed": 20261202,
+  "sft_config": "configs/sft-v1.json",
+  "train_max_solution_length": 8,
+  "version": 1
+}

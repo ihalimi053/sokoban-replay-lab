@@ -1,0 +1,62 @@
+from pathlib import Path
+import base64
+import hashlib
+import importlib
+import io
+import json
+import runpy
+import subprocess
+import sys
+import tarfile
+import time
+import uuid
+import zipfile
+
+from google.colab import files
+
+__BUNDLE_LITERAL__
+BUNDLE_SHA = "__BUNDLE_SHA__"
+OUTER_FILES = __OUTER_MANIFEST__
+RUN_ROOT = Path("/content") / ("sokoban-colab-" + time.strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:6])
+BUNDLE = RUN_ROOT / "bundle"
+BUNDLE.mkdir(parents=True, exist_ok=False)
+raw = base64.b64decode(BUNDLE_B64, validate=True)
+assert hashlib.sha256(raw).hexdigest() == BUNDLE_SHA, "Notebook payload checksum failed"
+with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
+    members = archive.getmembers()
+    assert len(members) == len(OUTER_FILES)
+    assert {m.name for m in members} == set(OUTER_FILES)
+    assert all(m.isfile() and Path(m.name).name == m.name for m in members)
+    archive.extractall(BUNDLE, filter="data")
+for name, expected in OUTER_FILES.items():
+    assert hashlib.sha256((BUNDLE / name).read_bytes()).hexdigest() == expected, name
+EXECUTION = {"scope": "Colab0.5B disposable one-update smoke", "bundle_sha256": BUNDLE_SHA,
+             "sources_sha256": OUTER_FILES, "input_manifest_sha256": hashlib.sha256((BUNDLE / "input-manifest.json").read_bytes()).hexdigest(),
+             "validation_test_access": False, "optimizer_update_limit": 1, "commands": []}
+
+
+def save_execution():
+    (RUN_ROOT / "execution.json").write_text(json.dumps(EXECUTION, indent=2))
+
+
+def download_results():
+    destination = RUN_ROOT.with_suffix(".zip")
+    with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as result_zip:
+        for directory in ["probe", "smoke"]:
+            for path in (RUN_ROOT / directory).rglob("*"):
+                if path.is_file():
+                    result_zip.write(path, str(path.relative_to(RUN_ROOT)))
+        for path in [RUN_ROOT / "execution.json", *RUN_ROOT.glob("*-controller.log")]:
+            if path.is_file():
+                result_zip.write(path, path.name)
+        result_zip.write(BUNDLE / "input-manifest.json", "input-manifest.json")
+    print("Results archive:", destination.name)
+    print("After the ZIP downloads: Runtime → Disconnect and delete runtime.")
+    files.download(str(destination))
+    return destination
+
+
+save_execution()
+print("Hash-verified train-only bundle prepared. GPU probe is next; no model loaded.")
+
+RUN_BOUNDED = runpy.run_path(str(BUNDLE / "process_control.py"))["bounded_process"]
