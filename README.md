@@ -2,6 +2,8 @@
 
 Watch a PufferLib agent push crates through 40 Sokoban puzzles. Switch between three training seeds on the same board to see where their moves diverge.
 
+[Open Replay Lab](https://ihalimi053.github.io/sokoban-replay-lab/) · [Play from level 01](https://ihalimi053.github.io/sokoban-replay-lab/#level=1&seed=1&move=0) · [GitHub](https://github.com/ihalimi053/sokoban-replay-lab)
+
 ![Sokoban Replay Lab showing the agent, crates, move sequence and outcomes for all 40 levels](assets/replay.png)
 
 ## Try a replay
